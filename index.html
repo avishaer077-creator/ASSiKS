@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Pengumuman Hasil ASSiKS - SD Negeri Krapyak Kota Semarang</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- SheetJS (XLSX) untuk membaca file Excel secara lokal pada prototipe -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Merriweather untuk kesan resmi dan modern -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            950: '#061124',
+                            900: '#0B1D3A',
+                            800: '#132C54',
+                            700: '#1D3E73',
+                            600: '#2A5496',
+                        },
+                        gold: {
+                            300: '#F3D98B',
+                            400: '#E5C158',
+                            500: '#D4AF37',
+                            600: '#B59224',
+                            700: '#8F7116',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Merriweather"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Animasi Halus */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Pola Latar Belakang Halus */
+        .bg-official-pattern {
+            background-color: #F4F6F9;
+            background-image: radial-gradient(#CBD5E1 0.85px, transparent 0.85px);
+            background-size: 20px 20px;
+        }
+
+        /* Pengaturan Khusus Cetak Kertas A4 */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 15mm;
+            }
+
+            body {
+                background: #FFFFFF !important;
+                color: #000000 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            #print-area {
+                box-shadow: none !important;
+                border: 2px solid #0B1D3A !important;
+                margin: 0 !important;
+                padding: 24px !important;
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+
+            .print-break-inside-avoid {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="bg-official-pattern text-slate-800 min-h-screen flex flex-col font-sans antialiased selection:bg-gold-500 selection:text-white">
+
+    <!-- ==================== HEADER RESMI ==================== -->
+    <header class="bg-gradient-to-r from-navy-950 via-navy-900 to-navy-800 text-white border-b-4 border-gold-500 shadow-lg no-print">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                
+                <!-- Identitas Sekolah & Upload Logo -->
+                <div class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-4 sm:gap-5">
+                    <!-- Tempat Logo Sekolah (Bisa diklik untuk mengganti/unggah logo) -->
+                    <div class="relative group cursor-pointer" onclick="triggerLogoUpload()" title="Klik untuk mengganti/unggah file gambar Logo Sekolah">
+                        <div id="school-logo-container" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white border-2 border-gold-400 flex items-center justify-center overflow-hidden shadow-md transition-transform duration-300 group-hover:scale-105 p-1.5">
+                            <!-- Logo Resmi SD Negeri Krapyak Kota Semarang (SVG Vektor Tajam) -->
+                            <svg id="default-logo-svg" class="w-full h-full" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Lingkaran Kelopak Putih di Belakang -->
+                                <path d="M90,95 A38,38 0 0,1 130,60 A38,38 0 0,1 170,60 A38,38 0 0,1 210,95" fill="#FFFFFF" stroke="#111827" stroke-width="4.5"/>
+                                <path d="M55,125 A35,35 0 0,1 92,92" fill="#FFFFFF" stroke="#111827" stroke-width="4.5"/>
+                                <path d="M245,125 A35,35 0 0,0 208,92" fill="#FFFFFF" stroke="#111827" stroke-width="4.5"/>
+                                <!-- Sayap Kuning Kiri & Kanan -->
+                                <path d="M88,185 C35,172 18,195 28,215 C36,230 58,236 96,236 Z" fill="#FEF08A" stroke="#111827" stroke-width="4.5" stroke-linejoin="round"/>
+                                <path d="M32,203 C52,202 72,206 92,212 M38,219 C56,218 74,221 94,225" stroke="#111827" stroke-width="3.5" fill="none"/>
+                                <path d="M212,185 C265,172 282,195 272,215 C264,230 242,236 204,236 Z" fill="#FEF08A" stroke="#111827" stroke-width="4.5" stroke-linejoin="round"/>
+                                <path d="M268,203 C248,202 228,206 208,212 M262,219 C244,218 226,221 206,225" stroke="#111827" stroke-width="3.5" fill="none"/>
+                                <!-- Perisai Merah Hati Bawah -->
+                                <path d="M92,188 C92,232 122,262 150,282 C178,262 208,232 208,188 C208,168 175,168 150,192 C125,168 92,168 92,188 Z" fill="#DC2626" stroke="#111827" stroke-width="4.5" stroke-linejoin="round"/>
+                                <!-- Setengah Lingkaran Merah Muda Tengah -->
+                                <path d="M95,185 A55,55 0 0,1 205,185 Z" fill="#FBCFE8" stroke="#111827" stroke-width="4.5"/>
+                                <!-- Buku Terbuka Putih -->
+                                <path d="M62,186 Q106,174 150,196 Q194,174 238,186 L232,206 Q190,194 150,214 Q110,194 68,206 Z" fill="#FFFFFF" stroke="#111827" stroke-width="4.5" stroke-linejoin="round"/>
+                                <line x1="150" y1="196" x2="150" y2="214" stroke="#111827" stroke-width="4"/>
+                                <!-- Mahkota Hijau Muda Atas -->
+                                <path d="M150,22 L174,86 L232,76 L216,126 L286,142 L222,174 C180,142 120,142 78,174 L14,142 L84,126 L68,76 L126,86 Z" fill="#86EFAC" stroke="#111827" stroke-width="4.5" stroke-linejoin="round"/>
+                                <!-- Lengkung Teks SD NEGERI KRAPYAK -->
+                                <defs>
+                                    <path id="arch-sd" d="M 55,152 Q 150,96 245,152" />
+                                    <path id="arch-kota" d="M 103,174 A 48,48 0 0,1 197,174" />
+                                    <path id="arch-kec" d="M 102,226 A 54,54 0 0,0 198,226" />
+                                </defs>
+                                <text font-family="Arial, sans-serif" font-weight="900" font-size="21" fill="#111827" letter-spacing="0.8">
+                                    <textPath href="#arch-sd" startOffset="50%" text-anchor="middle">SD NEGERI KRAPYAK</textPath>
+                                </text>
+                                <text font-family="Arial, sans-serif" font-weight="800" font-size="11.5" fill="#111827" letter-spacing="0.5">
+                                    <textPath href="#arch-kota" startOffset="50%" text-anchor="middle">KOTA SEMARANG</textPath>
+                                </text>
+                                <text font-family="Arial, sans-serif" font-weight="800" font-size="10.5" fill="#111827" letter-spacing="0.4">
+                                    <textPath href="#arch-kec" startOffset="50%" text-anchor="middle">SEMARANG BARAT</textPath>
+                                </text>
+                            </svg>
+                            <img id="custom-logo-img" src="" alt="Logo SD Negeri Krapyak" class="hidden w-full h-full object-contain">
+                        </div>
+                        <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-gold-500 text-navy-950 text-[10px] font-bold px-2 py-0.5 rounded-full shadow opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                            <i class="fa-solid fa-camera mr-1"></i>Ganti
+                        </span>
+                        <input type="file" id="logo-upload-input" accept="image/*" class="hidden" onchange="handleLogoUpload(event)">
+                    </div>
+
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy-800/90 border border-gold-500/40 text-gold-300 text-xs font-semibold tracking-wider uppercase mb-2">
+                            <span>Semester 1 Tahun 2026</span>
+                            <span>•</span>
+                            <span>TP 2026/2027</span>
+                        </div>
+                        <h1 class="font-serif text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-white leading-snug">
+                            PORTAL PENGUMUMAN HASIL ASSiKS
+                        </h1>
+                        <p class="text-gold-400 font-medium text-xs sm:text-sm tracking-wide mt-0.5">
+                            Assessment Standar Siswa Kota Semarang (Kelas 5)
+                        </p>
+                        <div class="mt-2 pt-2 border-t border-white/15 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 text-xs sm:text-sm text-slate-200 font-semibold">
+                            <span>SD NEGERI KRAPYAK</span>
+                            <span class="hidden sm:inline text-gold-500">•</span>
+                            <span class="text-slate-300 font-normal">KOTA SEMARANG</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Badge Status Portal -->
+                <div class="hidden lg:flex flex-col items-end text-right">
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-4 py-3">
+                        <div class="flex items-center justify-end gap-2 text-emerald-400 text-xs font-bold uppercase tracking-wider">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            Portal Resmi Aktif
+                        </div>
+                        <p class="text-xs text-slate-300 mt-1">Tahun Pelajaran 2026/2027</p>
+                        <p class="text-[11px] text-gold-300 mt-0.5">Jenjang Sekolah Dasar</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== BANNER STATUS PROTOTIPE (TRANSPARANSI TEKNIS) ==================== -->
+    <div id="prototype-notice" class="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs no-print">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+            <div class="flex items-start sm:items-center gap-2">
+                <i class="fa-solid fa-shield-halved text-amber-600 mt-0.5 sm:mt-0"></i>
+                <span>
+                    <strong>Mode Prototipe Interaktif:</strong> Menggunakan data contoh fiktif (bukan data asli siswa). Untuk menguji fitur pencarian, gunakan contoh nama: <code class="bg-amber-100 px-1.5 py-0.5 rounded font-semibold">Bima Pratama</code> dengan tanggal lahir <code class="bg-amber-100 px-1.5 py-0.5 rounded font-semibold">14/05/2015</code>.
+                </span>
+            </div>
+            <button onclick="toggleTechModal(true)" class="text-navy-800 underline font-semibold hover:text-navy-600 whitespace-nowrap">
+                Lihat Arsitektur Keamanan & Backend &rarr;
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== KONTEN UTAMA ==================== -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+        <!-- VIEW 1: HALAMAN UTAMA (KARTU PENCARIAN) -->
+        <section id="view-search" class="max-w-xl mx-auto animate-fade-up">
+            <div class="bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden">
+                <!-- Aksen Atas Kartu -->
+                <div class="h-2 bg-gradient-to-r from-navy-900 via-gold-500 to-navy-900"></div>
+                
+                <div class="p-6 sm:p-8 md:p-10">
+                    <div class="text-center mb-7">
+                        <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mx-auto mb-4 shadow-md">
+                            <i class="fa-solid fa-magnifying-glass text-lg"></i>
+                        </div>
+                        <h2 class="font-serif text-xl sm:text-2xl font-bold text-navy-900 tracking-tight">
+                            CARI HASIL ASSiKS ANDA
+                        </h2>
+                        <p class="text-slate-600 text-sm mt-2.5 leading-relaxed">
+                            “Silakan masukkan nama lengkap dan tanggal lahir sesuai data yang terdaftar di sekolah untuk melihat hasil asesmen.”
+                        </p>
+                    </div>
+
+                    <!-- Kotak Pesan Error / Rate Limit -->
+                    <div id="search-alert" class="hidden mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm flex items-start gap-3">
+                        <i class="fa-solid fa-circle-exclamation text-red-600 mt-0.5"></i>
+                        <div id="search-alert-text" class="leading-relaxed font-medium"></div>
+                    </div>
+
+                    <!-- Form Pencarian -->
+                    <form id="search-form" onsubmit="handleSearchSubmit(event)" class="space-y-5" autocomplete="off">
+                        <!-- Input 1: Nama Lengkap Siswa -->
+                        <div>
+                            <label for="input-nama" class="block text-sm font-bold text-navy-900 mb-1.5">
+                                1. Nama Lengkap Siswa <span class="text-red-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                                    <i class="fa-solid fa-user-graduate"></i>
+                                </span>
+                                <input 
+                                    type="text" 
+                                    id="input-nama" 
+                                    required
+                                    placeholder="Contoh: Bima Pratama"
+                                    class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-navy-800 focus:border-navy-800 transition text-sm sm:text-base"
+                                >
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1">Penulisan huruf besar atau kecil tidak berpengaruh.</p>
+                        </div>
+
+                        <!-- Input 2: Tanggal Lahir -->
+                        <div>
+                            <label for="input-dob-display" class="block text-sm font-bold text-navy-900 mb-1.5">
+                                2. Tanggal Lahir <span class="text-red-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                                    <i class="fa-regular fa-calendar-days"></i>
+                                </span>
+                                <!-- Input Teks Terformat DD/MM/YYYY terintegrasi dengan Native Date Picker -->
+                                <input 
+                                    type="text" 
+                                    id="input-dob-display" 
+                                    required
+                                    maxlength="10"
+                                    placeholder="DD/MM/YYYY (Contoh: 14/05/2015)"
+                                    oninput="formatDateInput(this)"
+                                    class="w-full pl-10 pr-12 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-navy-800 focus:border-navy-800 transition text-sm sm:text-base"
+                                >
+                                <!-- Tombol Pemicu Date Picker -->
+                                <button 
+                                    type="button" 
+                                    onclick="openNativeDatePicker()"
+                                    title="Pilih dari Kalender"
+                                    class="absolute inset-y-0 right-0 px-3.5 flex items-center text-navy-700 hover:text-gold-600 transition"
+                                >
+                                    <i class="fa-solid fa-calendar-check text-lg"></i>
+                                </button>
+                                <input 
+                                    type="date" 
+                                    id="native-date-picker" 
+                                    tabindex="-1"
+                                    onchange="syncFromNativePicker(this.value)"
+                                    class="sr-only"
+                                >
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1">Format: Hari/Bulan/Tahun (DD/MM/YYYY) atau klik ikon kalender.</p>
+                        </div>
+
+                        <!-- Tombol Utama -->
+                        <div class="pt-2">
+                            <button 
+                                type="submit" 
+                                id="btn-submit-search"
+                                class="w-full py-3.5 px-6 rounded-xl bg-navy-900 hover:bg-navy-800 active:scale-[0.99] text-white font-bold text-sm sm:text-base tracking-wide shadow-lg shadow-navy-900/20 border border-gold-500/40 flex items-center justify-center gap-2.5 transition-all duration-200"
+                            >
+                                <span>LIHAT HASIL ASSiKS</span>
+                                <i class="fa-solid fa-arrow-right text-gold-400"></i>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Informasi Privasi Singkat -->
+                    <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-center gap-2 text-xs text-slate-500 text-center">
+                        <i class="fa-solid fa-lock text-gold-600"></i>
+                        <span>Pencarian dilindungi enkripsi sesi & pembatasan akses otomatis.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: HALAMAN HASIL (DOKUMEN PENGUMUMAN RESMI) -->
+        <section id="view-result" class="hidden max-w-3xl mx-auto animate-fade-up">
+            
+            <!-- Dokumen Resmi Siap Cetak A4 -->
+            <div id="print-area" class="bg-white rounded-2xl shadow-xl border-2 border-navy-900/15 p-6 sm:p-10 md:p-12 relative overflow-hidden">
+                
+                <!-- Watermark Halus di Latar Belakang Dokumen -->
+                <div class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.03]">
+                    <i class="fa-solid fa-award text-[280px] text-navy-900"></i>
+                </div>
+
+                <!-- Kop Dokumen Pengumuman Resmi -->
+                <div class="border-b-2 border-navy-900 pb-6 mb-8 text-center relative z-10">
+                    <div class="flex items-center justify-center gap-3 mb-3">
+                        <div id="doc-logo-wrapper" class="w-16 h-16 rounded-xl bg-white border border-slate-200 p-1 flex items-center justify-center overflow-hidden shadow-sm">
+                            <svg id="doc-default-icon" class="w-full h-full" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M90,95 A38,38 0 0,1 130,60 A38,38 0 0,1 170,60 A38,38 0 0,1 210,95" fill="#FFFFFF" stroke="#111827" stroke-width="5"/>
+                                <path d="M88,185 C35,172 18,195 28,215 C36,230 58,236 96,236 Z" fill="#FEF08A" stroke="#111827" stroke-width="5" stroke-linejoin="round"/>
+                                <path d="M212,185 C265,172 282,195 272,215 C264,230 242,236 204,236 Z" fill="#FEF08A" stroke="#111827" stroke-width="5" stroke-linejoin="round"/>
+                                <path d="M92,188 C92,232 122,262 150,282 C178,262 208,232 208,188 C208,168 175,168 150,192 C125,168 92,168 92,188 Z" fill="#DC2626" stroke="#111827" stroke-width="5" stroke-linejoin="round"/>
+                                <path d="M95,185 A55,55 0 0,1 205,185 Z" fill="#FBCFE8" stroke="#111827" stroke-width="5"/>
+                                <path d="M62,186 Q106,174 150,196 Q194,174 238,186 L232,206 Q190,194 150,214 Q110,194 68,206 Z" fill="#FFFFFF" stroke="#111827" stroke-width="5" stroke-linejoin="round"/>
+                                <path d="M150,22 L174,86 L232,76 L216,126 L286,142 L222,174 C180,142 120,142 78,174 L14,142 L84,126 L68,76 L126,86 Z" fill="#86EFAC" stroke="#111827" stroke-width="5" stroke-linejoin="round"/>
+                            </svg>
+                            <img id="doc-custom-logo" src="" alt="Logo Sekolah" class="hidden w-full h-full object-contain bg-white">
+                        </div>
+                    </div>
+                    <h2 class="font-serif text-lg sm:text-2xl font-black text-navy-900 tracking-wide uppercase">
+                        HASIL ASESMEN ASSiKS
+                    </h2>
+                    <p class="font-bold text-sm sm:text-base text-navy-800 mt-1">
+                        SD NEGERI KRAPYAK KOTA SEMARANG
+                    </p>
+                    <div class="inline-block mt-2 px-4 py-1 bg-navy-900 text-gold-400 text-xs font-bold tracking-widest uppercase rounded">
+                        SEMESTER 1 TAHUN 2026
+                    </div>
+                </div>
+
+                <!-- Identitas Siswa -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 sm:p-6 mb-8 relative z-10 print-break-inside-avoid">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+                        Identitas Peserta Asesmen
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <span class="block text-xs text-slate-500">Nama Lengkap Siswa</span>
+                            <span id="res-nama" class="block text-base sm:text-lg font-extrabold text-navy-900 uppercase mt-0.5">-</span>
+                        </div>
+                        <div>
+                            <span class="block text-xs text-slate-500">Kelas / Jenjang</span>
+                            <span id="res-kelas" class="block text-base sm:text-lg font-bold text-navy-800 mt-0.5">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dua Kartu Besar Hasil Nilai (Numerasi & Literasi) -->
+                <div class="mb-8 relative z-10 print-break-inside-avoid">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4 text-center sm:text-left">
+                        Capaian Hasil Assessment Standar Siswa Kota Semarang
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+                        
+                        <!-- KARTU 1: NUMERASI -->
+                        <div class="rounded-2xl border-2 border-navy-900 bg-gradient-to-b from-white to-slate-50 p-6 sm:p-8 text-center shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 inset-x-0 h-1.5 bg-gold-500"></div>
+                            <div class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-navy-900/10 text-navy-900 mb-3">
+                                <i class="fa-solid fa-calculator text-lg"></i>
+                            </div>
+                            <h3 class="text-sm sm:text-base font-extrabold tracking-widest text-navy-900 uppercase">
+                                NUMERASI
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-0.5 mb-4">Kemampuan Berpikir Matematis</p>
+                            <div id="res-numerasi" class="font-serif text-5xl sm:text-6xl font-black text-navy-900 tracking-tight my-2">
+                                0
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-200/80">
+                                <span class="text-[11px] font-semibold text-gold-700 bg-gold-300/30 px-2.5 py-1 rounded-full">
+                                    Skor Resmi ASSiKS
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- KARTU 2: LITERASI -->
+                        <div class="rounded-2xl border-2 border-navy-900 bg-gradient-to-b from-white to-slate-50 p-6 sm:p-8 text-center shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 inset-x-0 h-1.5 bg-gold-500"></div>
+                            <div class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-navy-900/10 text-navy-900 mb-3">
+                                <i class="fa-solid fa-book-open-reader text-lg"></i>
+                            </div>
+                            <h3 class="text-sm sm:text-base font-extrabold tracking-widest text-navy-900 uppercase">
+                                LITERASI
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-0.5 mb-4">Kemampuan Pemahaman Bacaan</p>
+                            <div id="res-literasi" class="font-serif text-5xl sm:text-6xl font-black text-navy-900 tracking-tight my-2">
+                                0
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-200/80">
+                                <span class="text-[11px] font-semibold text-gold-700 bg-gold-300/30 px-2.5 py-1 rounded-full">
+                                    Skor Resmi ASSiKS
+                                </span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Keterangan Resmi & Pengesahan Cetak -->
+                <div class="border-t border-slate-200 pt-6 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 text-xs text-slate-600 relative z-10 print-break-inside-avoid">
+                    <div class="max-w-md space-y-1">
+                        <p class="font-semibold text-navy-900">Catatan Resmi:</p>
+                        <p>Dokumen ini diterbitkan secara elektronik melalui Portal Pengumuman Hasil ASSiKS SD Negeri Krapyak Kota Semarang Tahun Pelajaran 2026/2027.</p>
+                        <p class="text-slate-400 pt-1" id="print-timestamp">Dicetak pada: -</p>
+                    </div>
+                    <div class="text-left sm:text-right self-end">
+                        <p class="text-slate-700">Semarang, 26 November 2026</p>
+                        <p class="font-bold text-navy-900 mt-0.5">Panitia Pelaksana ASSiKS</p>
+                        <p class="text-slate-500 mt-0.5">SD Negeri Krapyak Kota Semarang</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tombol Aksi (Tidak Ikut Tercetak) -->
+            <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-4 no-print">
+                <button 
+                    type="button" 
+                    onclick="printOfficialDocument()"
+                    class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow-lg border border-gold-500/50 flex items-center justify-center gap-2.5 transition"
+                >
+                    <i class="fa-solid fa-print text-gold-400"></i>
+                    <span>CETAK HASIL</span>
+                </button>
+                <button 
+                    type="button" 
+                    onclick="backToSearch()"
+                    class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white hover:bg-slate-100 text-navy-900 font-bold text-sm shadow border border-slate-300 flex items-center justify-center gap-2.5 transition"
+                >
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>KEMBALI KE PENCARIAN</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- VIEW 3: PANEL ADMINISTRATOR (TERSEMBUNYI DARI MENU PENGUNJUNG) -->
+        <section id="view-admin" class="hidden max-w-3xl mx-auto animate-fade-up no-print">
+            
+            <!-- Sub-view 3A: Form Login Administrator -->
+            <div id="admin-login-box" class="max-w-md mx-auto bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+                <div class="bg-navy-900 px-6 py-5 text-white border-b-2 border-gold-500 flex items-center justify-between">
+                    <div>
+                        <h2 class="font-serif text-lg font-bold">LOGIN ADMINISTRATOR</h2>
+                        <p class="text-xs text-slate-300 mt-0.5">Akses Terbatas Pengelola Data ASSiKS</p>
+                    </div>
+                    <i class="fa-solid fa-user-shield text-2xl text-gold-400"></i>
+                </div>
+                <form onsubmit="handleAdminLogin(event)" class="p-6 sm:p-8 space-y-5">
+                    <div id="admin-login-alert" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium"></div>
+                    
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
+                        <strong>Kredensial Demo Prototipe:</strong><br>
+                        Username: <code class="font-bold text-navy-900">admin_krapyak</code> | Password: <code class="font-bold text-navy-900">ASSiKS2026!</code>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Username</label>
+                        <input type="text" id="admin-user" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-navy-800 focus:outline-none text-sm" placeholder="Masukkan username">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-1.5">Password</label>
+                        <input type="password" id="admin-pass" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-navy-800 focus:outline-none text-sm" placeholder="Masukkan password">
+                    </div>
+                    <div class="flex items-center justify-between gap-3 pt-2">
+                        <button type="button" onclick="closeAdminPanel()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold">
+                            Batal
+                        </button>
+                        <button type="submit" class="flex-1 py-2.5 px-5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow">
+                            Masuk Panel Admin
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Sub-view 3B: Dashboard Pengelolaan Excel -->
+            <div id="admin-dashboard-box" class="hidden bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+                <div class="bg-navy-900 px-6 py-5 text-white border-b-2 border-gold-500 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                            <h2 class="font-serif text-lg font-bold">PANEL ADMINISTRATOR DATABASE ASSiKS</h2>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-0.5">SD Negeri Krapyak Kota Semarang • Manajemen File Excel</p>
+                    </div>
+                    <button onclick="handleAdminLogout()" class="self-start sm:self-auto px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-gold-300 border border-white/15 transition">
+                        <i class="fa-solid fa-right-from-bracket mr-1.5"></i>Keluar Admin
+                    </button>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <!-- Ringkasan Status Database Aktif -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <span class="text-xs text-slate-500 font-semibold">Status Database</span>
+                            <p id="admin-db-source" class="text-sm font-bold text-navy-900 mt-1">Data Contoh Bawaan</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <span class="text-xs text-slate-500 font-semibold">Jumlah Siswa Terdaftar</span>
+                            <p id="admin-db-count" class="text-2xl font-extrabold text-navy-900 mt-0.5">0 Siswa</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <span class="text-xs text-slate-500 font-semibold">Validasi Struktur Kolom</span>
+                            <p id="admin-db-schema" class="text-sm font-bold text-emerald-700 mt-1">
+                                <i class="fa-solid fa-circle-check mr-1"></i>5 Kolom Sesuai
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Notifikasi Hasil Upload Excel -->
+                    <div id="admin-upload-notification" class="hidden p-4 rounded-xl border text-sm"></div>
+
+                    <!-- Area Upload File Excel -->
+                    <div class="border-2 border-dashed border-slate-300 hover:border-navy-700 rounded-2xl p-6 sm:p-8 text-center bg-slate-50/60 transition">
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-3">
+                            <i class="fa-solid fa-file-excel text-2xl"></i>
+                        </div>
+                        <h3 class="font-bold text-navy-900 text-base">Unggah File Excel Database Siswa (.xlsx / .xls)</h3>
+                        <p class="text-xs text-slate-600 max-w-md mx-auto mt-1.5 leading-relaxed">
+                            Mengunggah file baru akan menggantikan database lama secara otomatis. Pastikan file mengikuti struktur template resmi:
+                            <span class="font-bold text-navy-900">Nama Lengkap, Tanggal Lahir, Kelas, Nilai Numerasi, Nilai Literasi</span>.
+                        </p>
+
+                        <div class="mt-5 flex flex-col sm:flex-row items-center justify-center gap-3">
+                            <label class="cursor-pointer px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-bold shadow transition inline-flex items-center gap-2">
+                                <i class="fa-solid fa-upload text-gold-400"></i>
+                                <span>Pilih & Impor File Excel</span>
+                                <input type="file" id="excel-file-input" accept=".xlsx, .xls" class="hidden" onchange="handleExcelUpload(event)">
+                            </label>
+                            <button type="button" onclick="downloadTemplateExcel()" class="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-navy-900 border border-slate-300 text-xs sm:text-sm font-bold transition inline-flex items-center gap-2">
+                                <i class="fa-solid fa-download text-emerald-600"></i>
+                                <span>Unduh Template Excel (.xlsx)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Catatan Keamanan Sisi Server -->
+                    <div class="p-4 rounded-xl bg-navy-900/5 border border-navy-900/15 text-xs text-slate-700 space-y-1.5">
+                        <p class="font-bold text-navy-900 flex items-center gap-1.5">
+                            <i class="fa-solid fa-server text-navy-800"></i>
+                            Catatan Arsitektur Produksi:
+                        </p>
+                        <p>Pada lingkungan browser statis ini, file Excel diproses di memori sesi sementara (tidak disimpan di LocalStorage). Untuk publikasi resmi sekolah, file Excel wajib diunggah ke server privat melalui API terautentikasi.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== MODAL DOKUMENTASI ARSITEKTUR BACKEND & KEAMANAN ==================== -->
+    <div id="tech-modal" class="hidden fixed inset-0 z-50 bg-navy-950/70 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between border-b-2 border-gold-500">
+                <h3 class="font-serif font-bold text-base sm:text-lg">Arsitektur Keamanan & Kebutuhan Backend</h3>
+                <button onclick="toggleTechModal(false)" class="text-slate-300 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <p class="font-semibold text-navy-900">
+                    Mengapa Website Publik Tidak Boleh Menyimpan File Excel di Sisi Pengunjung?
+                </p>
+                <p>
+                    Jika database siswa dimuat langsung ke browser pengunjung, siapa pun dapat membuka <em>Developer Tools (Inspect Element)</em> dan mengunduh seluruh nilai serta tanggal lahir siswa. Oleh karena itu, arsitektur produksi resmi memerlukan:
+                </p>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li><strong>Penyimpanan Privat di Server:</strong> File Excel disimpan di direktori privat server (di luar folder <code>public_html</code>) atau diimpor ke database terenkripsi (PostgreSQL/MySQL).</li>
+                    <li><strong>Endpoint API Pencarian Tunggal (<code>POST /api/assiks/search</code>):</strong> Pengunjung mengirim <code>nama</code> dan <code>tanggal_lahir</code>. Server mencocokkan keduanya dan hanya mengembalikan <strong>1 objek JSON siswa yang cocok</strong>.</li>
+                    <li><strong>Rate Limiting & Proteksi Brute-Force:</strong> Membatasi maksimal 5 percobaan pencarian per menit per alamat IP untuk mencegah penggalian data otomatis.</li>
+                    <li><strong>Autentikasi Admin Berbasis Token (HTTP-Only Cookie / JWT):</strong> Endpoint <code>POST /api/admin/upload-excel</code> hanya dapat diakses oleh administrator yang terautentikasi.</li>
+                    <li><strong>Wajib HTTPS (SSL/TLS):</strong> Menjamin seluruh lalu lintas data tanggal lahir dan nilai terenkripsi saat dikirim melalui internet.</li>
+                </ul>
+            </div>
+            <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
+                <button onclick="toggleTechModal(false)" class="px-5 py-2 rounded-xl bg-navy-900 text-white text-xs font-bold">
+                    Mengerti
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER RESMI ==================== -->
+    <footer class="bg-navy-950 text-slate-300 border-t-4 border-gold-500 mt-auto no-print">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+                <div>
+                    <p class="font-serif font-bold text-white tracking-wide text-sm sm:text-base">
+                        SD NEGERI KRAPYAK
+                    </p>
+                    <p class="text-xs text-gold-400 font-semibold tracking-wider uppercase mt-0.5">
+                        KOTA SEMARANG
+                    </p>
+                    <p class="text-xs text-slate-400 mt-2">
+                        “Portal Informasi Hasil Assessment Standar Siswa Kota Semarang (ASSiKS).”
+                    </p>
+                </div>
+                <div class="flex flex-col items-center md:items-end gap-2">
+                    <span class="text-xs font-semibold text-slate-400">
+                        Tahun 2026 • Tahun Pelajaran 2026/2027
+                    </span>
+                    <!-- Akses Tersembunyi Administrator (Bukan menu utama pengunjung, diakses lewat shortcut atau klik halus pada hak cipta) -->
+                    <button 
+                        type="button" 
+                        onclick="openAdminPanel()" 
+                        title="Akses Pengelola"
+                        class="text-[11px] text-slate-600 hover:text-gold-400 transition cursor-pointer"
+                    >
+                        &copy; 2026 SD Negeri Krapyak Semarang
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== LOGIKA APLIKASI (TERPISAH SECARA MODULAR) ==================== -->
+    <script>
+        /**
+         * MODUL 1: PENGELOLAAN DATA (DATA LAYER)
+         * Catatan Keamanan:
+         * - Data disimpan hanya dalam memori sesi (RAM) dan TIDAK pernah ditulis ke localStorage/sessionStorage.
+         * - Data awal menggunakan nama fiktif untuk demonstrasi prototipe.
+         */
+        const DataStore = (() => {
+            // Data contoh fiktif untuk pengujian awal (bukan data siswa asli)
+            let studentRecords = [
+                { nama: "Bima Pratama", tanggalLahir: "14/05/2015", kelas: "5A", numerasi: 88, literasi: 92 },
+                { nama: "Aulia Rahmawati", tanggalLahir: "23/08/2015", kelas: "5A", numerasi: 94, literasi: 90 },
+                { nama: "Dimas Saputra", tanggalLahir: "02/11/2014", kelas: "5B", numerasi: 82, literasi: 85 },
+                { nama: "Nadia Putri Kusuma", tanggalLahir: "19/01/2015", kelas: "5B", numerasi: 91, literasi: 95 },
+                { nama: "Rizky Aditya Nugroho", tanggalLahir: "30/06/2015", kelas: "5C", numerasi: 86, literasi: 84 }
+            ];
+
+            let sourceLabel = "Data Contoh Bawaan (Prototipe)";
+
+            function normalizeName(str) {
+                return String(str || "")
+                    .trim()
+                    .replace(/\s+/g, " ")
+                    .toLowerCase();
+            }
+
+            // Normalisasi format tanggal dari berbagai format Excel ke DD/MM/YYYY
+            function normalizeDateToDDMMYYYY(rawVal) {
+                if (!rawVal) return "";
+
+                // Jika berupa angka serial tanggal Excel (misal: 42138)
+                if (typeof rawVal === "number") {
+                    const utcDays = Math.floor(rawVal - 25569);
+                    const utcValue = utcDays * 86400;
+                    const dateInfo = new Date(utcValue * 1000);
+                    const dd = String(dateInfo.getUTCDate()).padStart(2, "0");
+                    const mm = String(dateInfo.getUTCMonth() + 1).padStart(2, "0");
+                    const yyyy = dateInfo.getUTCFullYear();
+                    return `${dd}/${mm}/${yyyy}`;
+                }
+
+                // Jika berupa objek Date JavaScript (dari cellDates: true)
+                if (rawVal instanceof Date && !isNaN(rawVal.getTime())) {
+                    const dd = String(rawVal.getDate()).padStart(2, "0");
+                    const mm = String(rawVal.getMonth() + 1).padStart(2, "0");
+                    const yyyy = rawVal.getFullYear();
+                    return `${dd}/${mm}/${yyyy}`;
+                }
+
+                const str = String(rawVal).trim();
+
+                // Jika format YYYY-MM-DD atau YYYY/MM/DD
+                if (/^\d{4}[\/\-]\d{1,2}[\/\-]\d{1,2}$/.test(str)) {
+                    const [yyyy, mm, dd] = str.split(/[\/\-]/);
+                    return `${dd.padStart(2, "0")}/${mm.padStart(2, "0")}/${yyyy}`;
+                }
+
+                // Jika format DD/MM/YYYY atau D/M/YYYY atau DD-MM-YYYY
+                const match = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+                if (match) {
+                    const dd = match[1].padStart(2, "0");
+                    const mm = match[2].padStart(2, "0");
+                    const yyyy = match[3];
+                    return `${dd}/${mm}/${yyyy}`;
+                }
+
+                // Jika format teks bulan Indonesia/Inggris (misal: "14 Mei 2015" atau "14-Mei-2015")
+                const monthMap = {
+                    januari: "01", jan: "01", january: "01",
+                    februari: "02", feb: "02", february: "02",
+                    maret: "03", mar: "03", march: "03",
+                    april: "04", apr: "04",
+                    mei: "05", may: "05",
+                    juni: "06", jun: "06", june: "06",
+                    juli: "07", jul: "07", july: "07",
+                    agustus: "08", agu: "08", agt: "08", aug: "08", august: "08",
+                    september: "09", sep: "09", sept: "09",
+                    oktober: "10", okt: "10", oct: "10", october: "10",
+                    november: "11", nov: "11",
+                    desember: "12", des: "12", dec: "12", december: "12"
+                };
+                const textDateMatch = str.toLowerCase().match(/^(\d{1,2})[\s\-]([a-z]+)[\s\-](\d{4})$/);
+                if (textDateMatch && monthMap[textDateMatch[2]]) {
+                    const dd = textDateMatch[1].padStart(2, "0");
+                    const mm = monthMap[textDateMatch[2]];
+                    const yyyy = textDateMatch[3];
+                    return `${dd}/${mm}/${yyyy}`;
+                }
+
+                return str;
+            }
+
+            // Pencarian tunggal: wajib cocok NAMA (case-insensitive) DAN TANGGAL LAHIR secara bersamaan
+            function findExactStudent(inputNama, inputDob) {
+                const targetName = normalizeName(inputNama);
+                const targetDob = normalizeDateToDDMMYYYY(inputDob);
+
+                if (!targetName || !targetDob) return null;
+
+                const found = studentRecords.find(item => {
+                    return normalizeName(item.nama) === targetName &&
+                           normalizeDateToDDMMYYYY(item.tanggalLahir) === targetDob;
+                });
+
+                // Kembalikan salinan data tunggal saja (jangan pernah mengembalikan array seluruh siswa)
+                return found ? { ...found } : null;
+            }
+
+            function replaceDatabase(newRecords, filename) {
+                studentRecords = newRecords;
+                sourceLabel = `File Excel: ${filename}`;
+            }
+
+            function getStats() {
+                return {
+                    count: studentRecords.length,
+                    source: sourceLabel
+                };
+            }
+
+            return {
+                findExactStudent,
+                replaceDatabase,
+                normalizeDateToDDMMYYYY,
+                getStats
+            };
+        })();
+
+        /**
+         * MODUL 2: LOGIKA PENCARIAN & PROTEKSI RATE-LIMITING (SEARCH CONTROLLER)
+         */
+        const SearchController = (() => {
+            let failedAttempts = 0;
+            let lockoutUntil = 0;
+            const MAX_ATTEMPTS = 5;
+            const LOCKOUT_MS = 30000; // 30 detik jeda keamanan jika salah berturut-turut
+
+            function checkRateLimit() {
+                const now = Date.now();
+                if (now < lockoutUntil) {
+                    const remainingSec = Math.ceil((lockoutUntil - now) / 1000);
+                    return {
+                        blocked: true,
+                        message: `Terlalu banyak percobaan pencarian. Demi keamanan data siswa, silakan tunggu ${remainingSec} detik sebelum mencoba kembali.`
+                    };
+                }
+                return { blocked: false };
+            }
+
+            function executeSearch(nama, dob) {
+                const limitStatus = checkRateLimit();
+                if (limitStatus.blocked) {
+                    return { success: false, error: limitStatus.message };
+                }
+
+                // Validasi format tanggal DD/MM/YYYY
+                if (!/^\d{2}\/\d{2}\/\d{4}$/.test(dob.trim())) {
+                    return {
+                        success: false,
+                        error: "Format tanggal lahir harus DD/MM/YYYY (contoh: 14/05/2015)."
+                    };
+                }
+
+                const student = DataStore.findExactStudent(nama, dob);
+
+                if (!student) {
+                    failedAttempts++;
+                    if (failedAttempts >= MAX_ATTEMPTS) {
+                        lockoutUntil = Date.now() + LOCKOUT_MS;
+                        failedAttempts = 0;
+                        return {
+                            success: false,
+                            error: "Data tidak ditemukan. Batas percobaan tercapai, silakan tunggu 30 detik sebelum memeriksa kembali."
+                        };
+                    }
+                    return {
+                        success: false,
+                        error: "Data tidak ditemukan. Silakan periksa kembali nama dan tanggal lahir Anda."
+                    };
+                }
+
+                // Reset hitungan gagal jika berhasil ditemukan
+                failedAttempts = 0;
+                return { success: true, data: student };
+            }
+
+            return { executeSearch };
+        })();
+
+        /**
+         * MODUL 3: KONTROLER ANTARMUKA & ADMINISTRATOR (UI CONTROLLER)
+         */
+        let isAdminAuthenticated = false;
+
+        // Format otomatis ketikan tanggal menjadi DD/MM/YYYY
+        function formatDateInput(input) {
+            let digits = input.value.replace(/\D/g, "").slice(0, 8);
+            if (digits.length >= 5) {
+                input.value = `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+            } else if (digits.length >= 3) {
+                input.value = `${digits.slice(0, 2)}/${digits.slice(2)}`;
+            } else {
+                input.value = digits;
+            }
+        }
+
+        function openNativeDatePicker() {
+            const picker = document.getElementById("native-date-picker");
+            if (picker && typeof picker.showPicker === "function") {
+                picker.showPicker();
+            } else if (picker) {
+                picker.click();
+            }
+        }
+
+        function syncFromNativePicker(isoDate) {
+            if (!isoDate) return;
+            const [yyyy, mm, dd] = isoDate.split("-");
+            document.getElementById("input-dob-display").value = `${dd}/${mm}/${yyyy}`;
+        }
+
+        function showSearchAlert(message) {
+            const alertBox = document.getElementById("search-alert");
+            const alertText = document.getElementById("search-alert-text");
+            alertText.textContent = message;
+            alertBox.classList.remove("hidden");
+        }
+
+        function hideSearchAlert() {
+            document.getElementById("search-alert").classList.add("hidden");
+        }
+
+        function handleSearchSubmit(event) {
+            event.preventDefault();
+            hideSearchAlert();
+
+            const namaInput = document.getElementById("input-nama").value;
+            const dobInput = document.getElementById("input-dob-display").value;
+
+            const result = SearchController.executeSearch(namaInput, dobInput);
+
+            if (!result.success) {
+                showSearchAlert(result.error);
+                return;
+            }
+
+            renderResultPage(result.data);
+        }
+
+        function renderResultPage(student) {
+            document.getElementById("res-nama").textContent = student.nama;
+            document.getElementById("res-kelas").textContent = `Kelas ${student.kelas}`;
+            document.getElementById("res-numerasi").textContent = student.numerasi;
+            document.getElementById("res-literasi").textContent = student.literasi;
+
+            const now = new Date();
+            const formattedNow = now.toLocaleDateString("id-ID", {
+                day: "2-digit",
+                month: "long",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit"
+            });
+            document.getElementById("print-timestamp").textContent = `Dicetak pada: ${formattedNow} WIB`;
+
+            // Ganti tampilan ke Halaman Hasil
+            document.getElementById("view-search").classList.add("hidden");
+            document.getElementById("view-admin").classList.add("hidden");
+            document.getElementById("view-result").classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function backToSearch() {
+            document.getElementById("view-result").classList.add("hidden");
+            document.getElementById("view-admin").classList.add("hidden");
+            document.getElementById("view-search").classList.remove("hidden");
+            hideSearchAlert();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function printOfficialDocument() {
+            window.print();
+        }
+
+        // Upload Logo Sekolah pada Header & Dokumen Cetak
+        function triggerLogoUpload() {
+            document.getElementById("logo-upload-input").click();
+        }
+
+        function handleLogoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                // Update logo di header
+                document.getElementById("default-logo-svg").classList.add("hidden");
+                const headerImg = document.getElementById("custom-logo-img");
+                headerImg.src = dataUrl;
+                headerImg.classList.remove("hidden");
+
+                // Update logo di kop dokumen hasil
+                document.getElementById("doc-default-icon").classList.add("hidden");
+                const docImg = document.getElementById("doc-custom-logo");
+                docImg.src = dataUrl;
+                docImg.classList.remove("hidden");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // ==================== FITUR PANEL ADMINISTRATOR ====================
+        function openAdminPanel() {
+            document.getElementById("view-search").classList.add("hidden");
+            document.getElementById("view-result").classList.add("hidden");
+            document.getElementById("view-admin").classList.remove("hidden");
+
+            if (isAdminAuthenticated) {
+                document.getElementById("admin-login-box").classList.add("hidden");
+                document.getElementById("admin-dashboard-box").classList.remove("hidden");
+                refreshAdminStats();
+            } else {
+                document.getElementById("admin-login-box").classList.remove("hidden");
+                document.getElementById("admin-dashboard-box").classList.add("hidden");
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function closeAdminPanel() {
+            backToSearch();
+        }
+
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            const user = document.getElementById("admin-user").value.trim();
+            const pass = document.getElementById("admin-pass").value;
+            const alertEl = document.getElementById("admin-login-alert");
+
+            // Kredensial simulasi prototipe
+            if (user === "admin_krapyak" && pass === "ASSiKS2026!") {
+                isAdminAuthenticated = true;
+                alertEl.classList.add("hidden");
+                document.getElementById("admin-login-box").classList.add("hidden");
+                document.getElementById("admin-dashboard-box").classList.remove("hidden");
+                refreshAdminStats();
+            } else {
+                alertEl.textContent = "Username atau password administrator tidak valid.";
+                alertEl.classList.remove("hidden");
+            }
+        }
+
+        function handleAdminLogout() {
+            isAdminAuthenticated = false;
+            document.getElementById("admin-user").value = "";
+            document.getElementById("admin-pass").value = "";
+            closeAdminPanel();
+        }
+
+        function refreshAdminStats() {
+            const stats = DataStore.getStats();
+            document.getElementById("admin-db-source").textContent = stats.source;
+            document.getElementById("admin-db-count").textContent = `${stats.count} Siswa`;
+        }
+
+        function showAdminUploadNotice(isSuccess, title, message) {
+            const box = document.getElementById("admin-upload-notification");
+            box.className = isSuccess
+                ? "p-4 rounded-xl border bg-emerald-50 border-emerald-200 text-emerald-900 text-sm"
+                : "p-4 rounded-xl border bg-red-50 border-red-200 text-red-900 text-sm";
+
+            box.innerHTML = `
+                <div class="flex items-start gap-3">
+                    <i class="fa-solid ${isSuccess ? "fa-circle-check text-emerald-600" : "fa-circle-xmark text-red-600"} mt-0.5 text-base"></i>
+                    <div>
+                        <p class="font-bold">${title}</p>
+                        <p class="text-xs mt-1 leading-relaxed">${message}</p>
+                    </div>
+                </div>
+            `;
+            box.classList.remove("hidden");
+        }
+
+        // Proses Validasi & Impor File Excel (.xlsx / .xls)
+        function handleExcelUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = new Uint8Array(e.target.result);
+                    const workbook = XLSX.read(data, { type: "array" });
+                    const firstSheetName = workbook.SheetNames[0];
+                    const worksheet = workbook.Sheets[firstSheetName];
+
+                    // Baca sebagai array 2D terlebih dahulu untuk mendeteksi baris header secara otomatis
+                    // (mengatasi file Excel yang memiliki judul kop di baris-baris paling atas)
+                    const rawMatrix = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: "" });
+
+                    if (!rawMatrix || rawMatrix.length === 0) {
+                        showAdminUploadNotice(false, "Gagal Mengimpor File Excel", "File Excel kosong atau tidak memiliki data.");
+                        return;
+                    }
+
+                    // Validasi fleksibel untuk 5 kolom wajib (mendukung struktur Template_Database_ASSiKS_Tanpa_Kode_Unik maupun header singkat)
+                    const columnAliases = {
+                        nama: ["nama lengkap", "nama", "nama siswa", "nama lengkap siswa", "nama peserta"],
+                        tanggalLahir: ["tanggal lahir", "tgl lahir", "tgl_lahir", "ttl"],
+                        kelas: ["kelas", "rombel"],
+                        numerasi: ["nilai numerasi", "numerasi", "skor numerasi"],
+                        literasi: ["nilai literasi", "literasi", "skor literasi"]
+                    };
+
+                    // Cari baris mana yang merupakan header tabel (maksimal cek 15 baris pertama)
+                    let headerRowIndex = -1;
+                    for (let i = 0; i < Math.min(rawMatrix.length, 15); i++) {
+                        const rowCells = rawMatrix[i].map(cell => String(cell || "").trim().toLowerCase());
+                        const hasNama = rowCells.some(c => columnAliases.nama.includes(c));
+                        const hasDob = rowCells.some(c => columnAliases.tanggalLahir.includes(c));
+                        if (hasNama && hasDob) {
+                            headerRowIndex = i;
+                            break;
+                        }
+                    }
+
+                    // Jika tidak ditemukan baris gabungan, default ke baris pertama (index 0)
+                    const startRow = headerRowIndex !== -1 ? headerRowIndex : 0;
+                    const rows = XLSX.utils.sheet_to_json(worksheet, { range: startRow, defval: "" });
+
+                    if (!rows || rows.length === 0) {
+                        showAdminUploadNotice(false, "Gagal Mengimpor File Excel", "Tidak ditemukan baris data siswa di bawah header tabel.");
+                        return;
+                    }
+
+                    const firstRowKeys = Object.keys(rows[0]).map(k => k.trim().toLowerCase());
+                    const findMatchingHeader = (aliases) => firstRowKeys.find(key => aliases.includes(key));
+
+                    const missingLabels = [];
+                    if (!findMatchingHeader(columnAliases.nama)) missingLabels.push("Nama Lengkap / Nama");
+                    if (!findMatchingHeader(columnAliases.tanggalLahir)) missingLabels.push("Tanggal Lahir");
+                    if (!findMatchingHeader(columnAliases.kelas)) missingLabels.push("Kelas");
+                    if (!findMatchingHeader(columnAliases.numerasi)) missingLabels.push("Nilai Numerasi / Numerasi");
+                    if (!findMatchingHeader(columnAliases.literasi)) missingLabels.push("Nilai Literasi / Literasi");
+
+                    if (missingLabels.length > 0) {
+                        document.getElementById("admin-db-schema").innerHTML = `<span class="text-red-600"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Kolom Tidak Lengkap</span>`;
+                        showAdminUploadNotice(
+                            false,
+                            "Struktur Kolom Excel Tidak Sesuai",
+                            `Kolom wajib berikut tidak ditemukan: <strong>${missingLabels.join(", ")}</strong>. Pastikan format sesuai template resmi ASSiKS.`
+                        );
+                        return;
+                    }
+
+                    // Pemetaan baris data siswa secara case-insensitive terhadap header Excel
+                    const parsedRecords = [];
+                    rows.forEach(row => {
+                        const getColByAliases = (aliases) => {
+                            const foundKey = Object.keys(row).find(k => aliases.includes(k.trim().toLowerCase()));
+                            return foundKey !== undefined ? row[foundKey] : "";
+                        };
+
+                        const nama = String(getColByAliases(columnAliases.nama)).trim();
+                        const tanggalLahir = DataStore.normalizeDateToDDMMYYYY(getColByAliases(columnAliases.tanggalLahir));
+                        const kelas = String(getColByAliases(columnAliases.kelas)).trim();
+                        const numerasi = getColByAliases(columnAliases.numerasi);
+                        const literasi = getColByAliases(columnAliases.literasi);
+
+                        if (nama && tanggalLahir) {
+                            parsedRecords.push({
+                                nama,
+                                tanggalLahir,
+                                kelas: kelas || "5",
+                                numerasi: numerasi !== "" ? numerasi : "-",
+                                literasi: literasi !== "" ? literasi : "-"
+                            });
+                        }
+                    });
+
+                    if (parsedRecords.length === 0) {
+                        showAdminUploadNotice(false, "Data Tidak Valid", "Tidak ada baris siswa valid yang memiliki Nama Lengkap dan Tanggal Lahir.");
+                        return;
+                    }
+
+                    // Gantikan database lama dengan database terbaru
+                    DataStore.replaceDatabase(parsedRecords, file.name);
+                    refreshAdminStats();
+                    document.getElementById("admin-db-schema").innerHTML = `<span class="text-emerald-700"><i class="fa-solid fa-circle-check mr-1"></i>5 Kolom Sesuai</span>`;
+
+                    showAdminUploadNotice(
+                        true,
+                        "Database Excel Berhasil Diperbarui!",
+                        `Sebanyak <strong>${parsedRecords.length} data siswa</strong> dari file <em>${file.name}</em> berhasil diimpor dan menggantikan database sebelumnya.`
+                    );
+                } catch (err) {
+                    showAdminUploadNotice(false, "Terjadi Kesalahan Membaca File", "Pastikan file yang diunggah adalah format Microsoft Excel (.xlsx atau .xls) yang tidak rusak.");
+                } finally {
+                    event.target.value = "";
+                }
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        // Unduh Template Excel Siap Pakai sesuai struktur referensi resmi
+        function downloadTemplateExcel() {
+            const templateData = [
+                { "Nama Lengkap": "Bima Pratama", "Tanggal Lahir": "14/05/2015", "Kelas": "5A", "Nilai Numerasi": 88, "Nilai Literasi": 92 },
+                { "Nama Lengkap": "Aulia Rahmawati", "Tanggal Lahir": "23/08/2015", "Kelas": "5A", "Nilai Numerasi": 94, "Nilai Literasi": 90 }
+            ];
+            const ws = XLSX.utils.json_to_sheet(templateData);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "Database_ASSiKS");
+            XLSX.writeFile(wb, "Template_Database_ASSiKS_SDN_Krapyak.xlsx");
+        }
+
+        function toggleTechModal(show) {
+            const modal = document.getElementById("tech-modal");
+            if (show) modal.classList.remove("hidden");
+            else modal.classList.add("hidden");
+        }
+
+        // Pintasan keyboard rahasia untuk Administrator (Ctrl + Shift + A)
+        document.addEventListener("keydown", (e) => {
+            if (e.ctrlKey && e.shiftKey && (e.key === "A" || e.key === "a")) {
+                e.preventDefault();
+                openAdminPanel();
+            }
+        });
+    </script>
+</body>
+</html>
